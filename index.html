@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Birthday Surprise</title>
+    <style>
+        body {
+            font-family: 'Playfair Display', serif; /* Elegant serif font */
+            margin: 0;
+            padding: 0;
+            background: #000; /* Black background for luxury */
+            color: #d4af37; /* Gold text */
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .photo-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #d4af37;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        @keyframes borderGlow {
+            from { border-color: #d4af37; box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+            to { border-color: #ffd700; box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+        }
+        .birthday-text {
+            margin-top: 30px;
+            font-size: 3em;
+            text-align: center;
+            text-shadow: 0 0 10px #d4af37, 0 0 20px #d4af37, 0 0 30px #d4af37;
+            animation: glowText 2s ease-in-out infinite alternate;
+        }
+        @keyframes glowText {
+            from { text-shadow: 0 0 10px #d4af37, 0 0 20px #d4af37, 0 0 30px #d4af37; }
+            to { text-shadow: 0 0 20px #ffd700, 0 0 40px #ffd700, 0 0 60px #ffd700; }
+        }
+        .message-section {
+            padding: 50px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a, #000); /* Subtle gradient for depth */
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 2s ease-out 1s both; /* Smooth scroll-like fade-in */
+        }
+        .message {
+            font-size: 1.5em;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #d4af37;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #d4af37;
+            animation: fallConfetti 4s linear infinite;
+            opacity: 0;
+        }
+        .confetti:nth-child(odd) { background: #ffd700; }
+        .confetti:nth-child(3n) { background: #fff; }
+        @keyframes fallConfetti {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .photo-container {
+                width: 250px;
+                height: 250px;
+            }
+            .birthday-text {
+                font-size: 2em;
+            }
+            .message {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="photo-container">
+            <!-- Replace 'birthday-photo.jpg' with your actual photo path -->
+            <img src="WhatsApp Image 2025-12-14 at 07.24.20.jpeg" alt="Birthday Photo">
+        </div>
+        <div class="birthday-text">Happy Birthday, Handsome</div>
+    </section>
+
+    <section class="message-section">
+        <div class="message">
+            My darling Rehan, today is a celebration of you—the man who lights up my world with his charm, kindness, and unwavering love. In your presence, every moment feels like a luxury, a treasure I hold dear. You are my handsome prince, my confidant, and my forever. May this year bring you all the joy and success you deserve, and may our love continue to grow stronger. I love you more than words can express. Happy Birthday, my love! 💛
+        </div>
+    </section>
+
+    <script>
+        // Confetti animation on page load
+        window.onload = function() {
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 4 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        };
+
+        // Smooth scroll animation for message section (triggers on scroll)
+        const messageSection = document.querySelector('.message-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    messageSection.style.animationPlayState = 'running';
+                }
+            });
+        });
+        observer.observe(messageSection);
+    </script>
+</body>
+</html>
